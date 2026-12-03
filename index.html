@@ -34,8 +34,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#eef3f8;color:#0d2b4a
 .sidebar{width:260px;flex-shrink:0;background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow:hidden}
 .sidebar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 140% 60% at 50% -10%,rgba(0,191,165,.18) 0%,transparent 70%),radial-gradient(ellipse 80% 80% at 110% 110%,rgba(21,101,192,.25) 0%,transparent 60%);pointer-events:none}
 .sidebar-brand{padding:24px 20px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);position:relative}
-.brand-emblem{width:48px;height:48px;background:linear-gradient(135deg,var(--aqua),var(--sky));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,191,165,.35)}
-.brand-emblem svg{width:28px;height:28px}
+.brand-emblem{width:54px;height:54px;background:#f7f7f7;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.brand-emblem img{width:100%;height:100%;object-fit:contain;display:block}
 .brand-text h2{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.3px;line-height:1.2}
 .brand-text span{font-size:10px;color:rgba(255,255,255,.5);font-weight:400;display:block;margin-top:2px}
 .sidebar-section-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:1.2px;text-transform:uppercase;padding:20px 20px 8px}
@@ -281,13 +281,7 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 <aside class="sidebar">
   <div class="sidebar-brand">
     <div class="brand-emblem">
-      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="14" cy="14" r="11" stroke="white" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <ellipse cx="14" cy="14" rx="5" ry="10" stroke="white" stroke-width="1.5"/>
-        <path d="M3 14 Q8 11 14 14 Q20 17 25 14" stroke="white" stroke-width="1.5" fill="none"/>
-        <path d="M3 10 Q8 8 14 10 Q20 12 25 10" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/>
-        <circle cx="14" cy="14" r="2" fill="white"/>
-      </svg>
+      <img src="logo-kkp.jpg" alt="Logo Kementerian Kelautan dan Perikanan" width="54" height="54">
     </div>
     <div class="brand-text">
       <h2>KKP Dashboard</h2>
