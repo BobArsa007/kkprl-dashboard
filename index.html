@@ -287,8 +287,8 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
   </div>
   <div class="sidebar-section-label">Menu Utama</div>
   <button class="nav-item active" onclick="showPage('overview',this)"><span class="nav-icon">🏠</span> Ringkasan</button>
-  <button class="nav-item" onclick="showPage('analytics',this)"><span class="nav-icon">📈</span> Analitik</button>
-  <button class="nav-item" onclick="showPage('ident',this)"><span class="nav-icon">🔍</span> Hasil Identifikasi<span class="nav-badge" id="nav-ident-badge">—</span></button>
+  <button class="nav-item" onclick="showPage('analytics',this)"><span class="nav-icon">📈</span> Analitik KKPRL Terbit</button>
+  <button class="nav-item" onclick="showPage('ident',this)"><span class="nav-icon">🔍</span> Analitik Identifikasi<span class="nav-badge" id="nav-ident-badge">—</span></button>
   <button class="nav-item" onclick="showPage('map',this)"><span class="nav-icon">🗺️</span> Peta Interaktif</button>
   <button class="nav-item" onclick="showPage('table',this)"><span class="nav-icon">📋</span> Data Tabel<span class="nav-badge" id="nav-total-badge">—</span></button>
   <div class="sidebar-section-label">Informasi</div>
@@ -373,17 +373,16 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 
   <!-- ANALYTICS -->
   <section class="page" id="page-analytics">
-    <div class="sec-head" style="margin-bottom:20px"><div><div class="sec-title">Analitik KKPRL</div><div class="sec-sub">Analisis mendalam terhadap data perizinan ruang laut Jawa Tengah, Jawa Timur, dan DI Yogyakarta</div></div></div>
+    <div class="sec-head" style="margin-bottom:20px"><div><div class="sec-title">Analitik KKPRL Terbit</div><div class="sec-sub">Analisis KKPRL yang telah terbit di Jawa Tengah, Jawa Timur, dan DI Yogyakarta</div></div></div>
     <div class="analytics-stats" id="analytics-stats"></div>
     <div class="chart-card" style="margin-bottom:20px">
-      <div class="chart-card-title">KKPRL Terbit dan Hasil Identifikasi per Provinsi</div>
-      <div class="chart-card-sub">Jumlah KKPRL terbit dan hasil identifikasi di tiap provinsi</div>
-      <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#ffc400"></span>KKPRL Terbit</div><div class="legend-item"><span class="legend-dot" style="background:#00e5ff"></span>Hasil Identifikasi</div></div>
+      <div class="chart-card-title">KKPRL Terbit per Provinsi</div>
+      <div class="chart-card-sub">Jumlah KKPRL yang telah terbit di tiap provinsi</div>
       <div class="canvas-wrap" style="height:320px"><canvas id="cProvStacked"></canvas></div>
     </div>
     <div class="chart-grid-2">
       <div class="chart-card"><div class="chart-card-title">Kumulatif Penerbitan KKPRL</div><div class="chart-card-sub">Akumulasi penerbitan dari tahun ke tahun</div><div class="canvas-wrap" style="height:200px"><canvas id="cCumul"></canvas></div></div>
-      <div class="chart-card"><div class="chart-card-title">Perbandingan Luas Perairan (ha)</div><div class="chart-card-sub">Total luas KKPRL terbit vs hasil identifikasi</div><div class="canvas-wrap" style="height:200px"><canvas id="cLuas"></canvas></div></div>
+      <div class="chart-card"><div class="chart-card-title">Luas KKPRL Terbit per Provinsi (ha)</div><div class="chart-card-sub">Total luas perairan KKPRL terbit di tiap provinsi</div><div class="canvas-wrap" style="height:200px"><canvas id="cLuas"></canvas></div></div>
     </div>
     <div class="chart-grid-2">
       <div class="chart-card"><div class="chart-card-title">Distribusi Jenis per Status</div><div class="chart-card-sub">Persetujuan &amp; Konfirmasi KKPRL Sudah Terbit</div><div class="canvas-wrap" style="height:220px"><canvas id="cJenisBar"></canvas></div></div>
@@ -393,7 +392,7 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 
   <!-- HASIL IDENTIFIKASI -->
   <section class="page" id="page-ident">
-    <div class="sec-head" style="margin-bottom:20px"><div><div class="sec-title">Hasil Identifikasi</div><div class="sec-sub">Statistik area hasil identifikasi pemanfaatan ruang laut</div></div></div>
+    <div class="sec-head" style="margin-bottom:20px"><div><div class="sec-title">Analitik Hasil Identifikasi</div><div class="sec-sub">Analisis area hasil identifikasi pemanfaatan ruang laut, terpisah dari KKPRL yang telah terbit</div></div></div>
     <div class="analytics-stats" id="ident-stats"></div>
     <div class="chart-grid-2">
       <div class="chart-card"><div class="chart-card-title">Sebaran per Kabupaten/Kota</div><div class="chart-card-sub">Jumlah area hasil identifikasi</div><div class="canvas-wrap" style="height:340px"><canvas id="cIdKab"></canvas></div></div>
@@ -853,15 +852,13 @@ function buildAnalyticsCharts() {
     ['Provinsi Terbanyak', topP.name ? (topP.name.split(' ').slice(0,2).join(' ')) : '—', (topP.sudah||0)+' KKPRL terbit']
   ].map(function(s){ return '<div class="astat"><div class="al">'+s[0]+'</div><div class="av">'+s[1]+'</div><div class="as">'+s[2]+'</div></div>'; }).join('');
 
-  var top15 = a.provinces.slice(0,15);
-  var pLabels = top15.map(function(p){ return p.name.replace('KEPULAUAN ','KEP. ').replace('NUSA TENGGARA ','NT '); });
+  var pv = a.provinces.filter(function(p){ return p.sudah > 0; }).sort(function(x, y){ return y.sudah - x.sudah; });
+  var pvLuas = {};
+  allRecords.forEach(function(r){ if (r.status === 'SUDAH_TERBIT' && r.provinsi) pvLuas[r.provinsi] = (pvLuas[r.provinsi] || 0) + r.luas_ha; });
   new Chart(document.getElementById('cProvStacked'), {
     type:'bar',
-    data:{ labels:pLabels, datasets:[
-      { label:'KKPRL Terbit', data:top15.map(function(p){return p.sudah;}), backgroundColor:'#ffc400', stack:'s', borderRadius:3 },
-      { label:'Hasil Identifikasi', data:top15.map(function(p){return p.belum;}), backgroundColor:'#00e5ff', stack:'s', borderRadius:3 }
-    ]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{stacked:true,ticks:{font:{size:10},maxRotation:35}}, y:{stacked:true} } }
+    data:{ labels:pv.map(function(p){return p.name;}), datasets:[{ label:'KKPRL Terbit', data:pv.map(function(p){return p.sudah;}), backgroundColor:'#ffc400', borderRadius:6 }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}}, y:{grid:{color:'#eef3f8'}} } }
   });
   new Chart(document.getElementById('cCumul'), {
     type:'line',
@@ -870,7 +867,7 @@ function buildAnalyticsCharts() {
   });
   new Chart(document.getElementById('cLuas'), {
     type:'bar',
-    data:{ labels:['KKPRL Terbit','Hasil Identifikasi'], datasets:[{ data:[Math.round(a.luasSudah),Math.round(a.luasBelum)], backgroundColor:['#ffc400','#00e5ff'], borderRadius:8 }] },
+    data:{ labels:pv.map(function(p){return p.name;}), datasets:[{ data:pv.map(function(p){return Math.round(pvLuas[p.name]||0);}), backgroundColor:'#ffc400', borderRadius:8 }] },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{ticks:{callback:function(v){ return v>=1000?(v/1000).toFixed(0)+'k':v; }}} } }
   });
   var jPers = a.jenisCounts['PERSETUJUAN']||0, jKonf=a.jenisCounts['KONFIRMASI']||0;
