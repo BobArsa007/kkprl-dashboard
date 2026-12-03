@@ -214,13 +214,29 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 .map-sidebar{width:300px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
 .map-sidebar-header{padding:14px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
 .map-sidebar-header::before{content:'';width:3px;height:16px;background:linear-gradient(180deg,var(--aqua),var(--sky));border-radius:2px}
-.map-legend{padding:12px 16px;border-bottom:1px solid var(--border)}
-.map-legend-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;color:var(--text2)}
-.map-legend-swatch{width:14px;height:14px;border-radius:3px;flex-shrink:0}
-.map-filters{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
-.map-filters label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
-.map-filters input,.map-filters select{padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;width:100%;background:var(--bg);color:var(--text);outline:none;font-family:'Plus Jakarta Sans',sans-serif}
-.map-filters input:focus,.map-filters select:focus{border-color:var(--sky);background:#fff}
+.map-legend{padding:14px 16px 8px;border-bottom:1px solid var(--border)}
+.map-sec-title{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.layer-row{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s,background .15s,opacity .15s}
+.layer-row:hover{border-color:#b9cce0}
+.layer-row.on{background:#f5f9fe;border-color:rgba(13,74,138,.3)}
+.layer-row:not(.on){opacity:.55}
+.layer-row:not(.on) .lr-sw{filter:grayscale(1)}
+.lr-sw{width:18px;height:18px;border-radius:5px;flex-shrink:0}
+.lr-lbl{flex:1;font-size:12px;font-weight:600;color:var(--text)}
+.lr-cnt{font-size:11px;font-weight:700;color:var(--text2);background:#e8eef5;padding:2px 8px;border-radius:10px}
+.lr-tick{width:16px;height:16px;border-radius:50%;border:1.5px solid #b9cce0;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
+.layer-row.on .lr-tick{background:var(--ocean);border-color:var(--ocean)}
+.layer-row.on .lr-tick::after{content:'✓'}
+.map-filters{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.mf-select,.mf-search{position:relative}
+.mf-select select,.mf-search input{width:100%;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font:500 12.5px 'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.mf-select select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer}
+.mf-select::after{content:'';position:absolute;right:14px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.mf-search input{padding-left:34px;padding-right:32px}
+.mf-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);pointer-events:none}
+.mf-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:none;border-radius:50%;background:var(--bg);color:var(--text2);font-size:14px;line-height:1;cursor:pointer;display:none}
+.mf-clear:hover{background:var(--coral-lt);color:var(--coral)}
+.mf-select select:focus,.mf-search input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(30,136,229,.15)}
 .map-feat-list{flex:1;overflow-y:auto;padding:4px;min-height:0}
 .map-feat-item{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:2px;border-radius:var(--radius-sm);cursor:pointer;transition:all .1s;border:1px solid transparent;border-left:3px solid transparent}
 .map-feat-item:hover{background:var(--bg);border-color:var(--border)}
@@ -230,8 +246,11 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 .map-feat-name.unnamed{color:var(--muted);font-style:italic}
 .map-feat-prov{font-size:10px;color:var(--muted);white-space:nowrap}
 .map-feat-num{font-size:10px;color:var(--muted);min-width:24px;font-weight:600}
-.map-meta{padding:8px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
-.map-meta strong{color:var(--navy)}
+.map-meta{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);background:var(--bg)}
+.map-meta strong{color:var(--navy);font-size:13px}
+.mm-actions{display:flex;gap:6px}
+.mm-btn{font:600 11px 'Plus Jakarta Sans',sans-serif;padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text2);cursor:pointer;transition:all .15s}
+.mm-btn:hover{border-color:var(--sky);color:var(--cobalt)}
 .map-panel{flex:1;position:relative}
 #leaflet-map{width:100%;height:100%}
 
@@ -288,7 +307,7 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
   <div class="sidebar-section-label">Menu Utama</div>
   <button class="nav-item active" onclick="showPage('overview',this)"><span class="nav-icon">🏠</span> Ringkasan</button>
   <button class="nav-item" onclick="showPage('analytics',this)"><span class="nav-icon">📈</span> Analitik KKPRL Terbit</button>
-  <button class="nav-item" onclick="showPage('ident',this)"><span class="nav-icon">🔍</span> Analitik Identifikasi<span class="nav-badge" id="nav-ident-badge">—</span></button>
+  <button class="nav-item" onclick="showPage('ident',this)"><span class="nav-icon">🔍</span> Analitik Hasil Identifikasi<span class="nav-badge" id="nav-ident-badge">—</span></button>
   <button class="nav-item" onclick="showPage('map',this)"><span class="nav-icon">🗺️</span> Peta Interaktif</button>
   <button class="nav-item" onclick="showPage('table',this)"><span class="nav-icon">📋</span> Data Tabel<span class="nav-badge" id="nav-total-badge">—</span></button>
   <div class="sidebar-section-label">Informasi</div>
@@ -410,30 +429,27 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
       <div class="map-sidebar">
         <div class="map-sidebar-header">Layer &amp; Filter</div>
         <div class="map-legend">
-          <div class="map-legend-row"><div class="map-legend-swatch" style="background:repeating-linear-gradient(45deg,#ffc400 0 2px,rgba(255,196,0,.2) 2px 5px);border:2px solid #ffc400"></div> <span>KKPRL Persetujuan (<span id="map-count-persetujuan">—</span>)</span></div>
-          <div class="map-legend-row"><div class="map-legend-swatch" style="background:repeating-linear-gradient(45deg,#e53935 0 2px,rgba(229,57,53,.2) 2px 5px);border:2px solid #e53935"></div> <span>KKPRL Konfirmasi (<span id="map-count-konfirmasi">—</span>)</span></div>
-          <div class="map-legend-row"><div class="map-legend-swatch" style="background:rgba(0,229,255,.5);border:2px solid #00b8d4"></div> <span>Hasil Identifikasi (<span id="map-count-belum">—</span>)</span></div>
+          <div class="map-sec-title">Layer peta</div>
+        <button type="button" class="layer-row on" aria-pressed="true" onclick="toggleMapLayer('persetujuan',this)">
+          <span class="lr-sw" style="background:repeating-linear-gradient(45deg,#ffc400 0 2px,rgba(255,196,0,.2) 2px 5px);border:2px solid #ffc400"></span><span class="lr-lbl">KKPRL Persetujuan</span><span class="lr-cnt" id="map-count-persetujuan">—</span><span class="lr-tick"></span>
+        </button>
+        <button type="button" class="layer-row on" aria-pressed="true" onclick="toggleMapLayer('konfirmasi',this)">
+          <span class="lr-sw" style="background:repeating-linear-gradient(45deg,#e53935 0 2px,rgba(229,57,53,.2) 2px 5px);border:2px solid #e53935"></span><span class="lr-lbl">KKPRL Konfirmasi</span><span class="lr-cnt" id="map-count-konfirmasi">—</span><span class="lr-tick"></span>
+        </button>
+        <button type="button" class="layer-row on" aria-pressed="true" onclick="toggleMapLayer('belum',this)">
+          <span class="lr-sw" style="background:rgba(0,229,255,.5);border:2px solid #00b8d4"></span><span class="lr-lbl">Hasil Identifikasi</span><span class="lr-cnt" id="map-count-belum">—</span><span class="lr-tick"></span>
+        </button>
         </div>
         <div class="map-filters">
-          <div>
-            <label>Tampilkan</label>
-            <select id="map-status-filter" onchange="mapFilterChange()">
-              <option value="all">Semua Layer</option>
-              <option value="persetujuan">KKPRL Persetujuan</option>
-              <option value="konfirmasi">KKPRL Konfirmasi</option>
-              <option value="belum">Hasil Identifikasi</option>
-            </select>
-          </div>
-          <div>
-            <label>Provinsi</label>
-            <select id="map-prov-filter" onchange="mapFilterChange()"><option value="">Semua Provinsi</option></select>
-          </div>
-          <div>
-            <label>🔍 Cari</label>
-            <input type="text" id="map-search" placeholder="Nama, kegiatan..." oninput="mapFilterChange()">
+          <div class="map-sec-title" style="margin-bottom:2px">Filter</div>
+          <div class="mf-select"><select id="map-prov-filter" aria-label="Provinsi" onchange="mapFilterChange()"><option value="">Semua Provinsi</option></select></div>
+          <div class="mf-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" id="map-search" aria-label="Cari" placeholder="Cari pemohon atau kegiatan" oninput="mapFilterChange()">
+            <button type="button" class="mf-clear" id="map-search-clear" aria-label="Hapus pencarian" onclick="clearMapSearch()">×</button>
           </div>
         </div>
-        <div class="map-meta"><span><strong id="map-feat-count">—</strong> fitur</span><button onclick="mapFitAll()" style="font-size:11px;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);cursor:pointer;color:var(--text2)">↔ Fit</button></div>
+        <div class="map-meta"><span><strong id="map-feat-count">—</strong> fitur</span><span class="mm-actions"><button type="button" class="mm-btn" id="map-reset" style="display:none" onclick="resetMapFilters()">Reset</button><button type="button" class="mm-btn" onclick="mapFitAll()">⤢ Fit</button></span></div>
         <div class="map-feat-list" id="map-feat-list"></div>
       </div>
       <div class="map-panel">
@@ -1115,14 +1131,16 @@ function initMap() {
 }
 
 function mapFilterChange() {
-  var layerSel = document.getElementById('map-status-filter').value;   // all | persetujuan | konfirmasi | belum
   var prov     = document.getElementById('map-prov-filter').value;
   var q        = (document.getElementById('map-search').value||'').toLowerCase();
+  var allOn    = _mapLayerOn.persetujuan && _mapLayerOn.konfirmasi && _mapLayerOn.belum;
+  document.getElementById('map-reset').style.display = (prov || q || !allOn) ? '' : 'none';
+  document.getElementById('map-search-clear').style.display = q ? 'block' : 'none';
 
   _mapListPage = 1;
   _mapFiltered = _mapAllFeatures.filter(function(item) {
     var r = item.rec;
-    if (layerSel !== 'all' && item.cls !== layerSel) return false;
+    if (!_mapLayerOn[item.cls]) return false;
     if (prov && r.provinsi!==prov) return false;
     if (q) {
       var hay = ((r.nama_subj||'')+' '+(r.kegiatan||'')+' '+(r.provinsi||'')).toLowerCase();
@@ -1146,6 +1164,21 @@ function mapFilterChange() {
   renderMapList();
 }
 
+var _mapLayerOn = { persetujuan:true, konfirmasi:true, belum:true };
+function toggleMapLayer(k, btn) {
+  _mapLayerOn[k] = !_mapLayerOn[k];
+  btn.classList.toggle('on', _mapLayerOn[k]);
+  btn.setAttribute('aria-pressed', _mapLayerOn[k]);
+  mapFilterChange();
+}
+function clearMapSearch() { document.getElementById('map-search').value = ''; mapFilterChange(); }
+function resetMapFilters() {
+  _mapLayerOn = { persetujuan:true, konfirmasi:true, belum:true };
+  document.querySelectorAll('.layer-row').forEach(function(b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); });
+  document.getElementById('map-prov-filter').value = '';
+  document.getElementById('map-search').value = '';
+  mapFilterChange();
+}
 var _selectedMapIdx = null;
 var _mapListPage = 1;
 var _mapListPageSize = 50;
@@ -1298,7 +1331,7 @@ function mapListPage(dir) {
 function mapFitAll() {
   if (!_leafletMap) return;
   try {
-    var bounds = L.geoJSON({ type:'FeatureCollection', features: _mapAllFeatures.map(function(i){ return {type:'Feature',geometry:i.rec._geom,properties:{}}; }) }).getBounds();
+    var bounds = L.geoJSON({ type:'FeatureCollection', features: _mapFiltered.map(function(i){ return {type:'Feature',geometry:i.rec._geom,properties:{}}; }) }).getBounds();
     if (bounds.isValid()) _leafletMap.fitBounds(bounds, {padding:[30,30]});
   } catch(e) { _leafletMap.setView([-2.5,118],5); }
 }
