@@ -85,12 +85,13 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#eef3f8;color:#0d2b4a
 .hero-text p{font-size:13px;color:rgba(255,255,255,.65);max-width:520px;line-height:1.6}
 .hero-pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85)}
-.pill.accent{background:rgba(0,191,165,.2);border-color:rgba(0,191,165,.4);color:#80ffee}
+.pill.accent{background:rgba(255,196,0,.2);border-color:rgba(255,196,0,.45);color:#ffe082}
+.pill.cyan{background:rgba(0,229,255,.15);border-color:rgba(0,229,255,.4);color:#84ffff}
 .hero-stats{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
 .hero-stat{text-align:center}
 .hs-num{font-family:'DM Serif Display',serif;font-size:34px;color:#fff;line-height:1}
-.hs-num.teal{color:var(--aqua)}
-.hs-num.gold{color:#ffd54f}
+.hs-num.teal{color:#ffc400}
+.hs-num.gold{color:#fff}
 .hs-lbl{font-size:10.5px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.7px;margin-top:4px;font-weight:600}
 .hero-divider{width:1px;background:rgba(255,255,255,.15);align-self:stretch}
 
@@ -100,13 +101,13 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#eef3f8;color:#0d2b4a
 .kpi-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius) var(--radius) 0 0}
 .kpi-card.k-total::before{background:linear-gradient(90deg,#1565c0,#1e88e5)}
-.kpi-card.k-sudah::before{background:linear-gradient(90deg,#00796b,#00bfa5)}
-.kpi-card.k-belum::before{background:linear-gradient(90deg,#e6a817,#ffcc02)}
+.kpi-card.k-sudah::before{background:linear-gradient(90deg,#f9a825,#ffc400)}
+.kpi-card.k-belum::before{background:linear-gradient(90deg,#00b8d4,#00e5ff)}
 .kpi-card.k-luas::before{background:linear-gradient(90deg,#6a1b9a,#ab47bc)}
 .kpi-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
 .k-total .kpi-icon{background:#e8f0fb}
-.k-sudah .kpi-icon{background:#e0f5f1}
-.k-belum .kpi-icon{background:#fff8e1}
+.k-sudah .kpi-icon{background:#fff8e1}
+.k-belum .kpi-icon{background:#e0fbff}
 .k-luas .kpi-icon{background:#f3e5f5}
 .kpi-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
 .kpi-value{font-family:'DM Serif Display',serif;font-size:38px;color:var(--navy);line-height:1;margin-bottom:4px}
@@ -115,12 +116,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#eef3f8;color:#0d2b4a
 .kpi-bar{height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
 .kpi-bar-fill{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
 .k-total .kpi-bar-fill{background:linear-gradient(90deg,#1565c0,#1e88e5)}
-.k-sudah .kpi-bar-fill{background:linear-gradient(90deg,#00796b,#00bfa5)}
-.k-belum .kpi-bar-fill{background:linear-gradient(90deg,#e6a817,#ffcc02)}
+.k-sudah .kpi-bar-fill{background:linear-gradient(90deg,#f9a825,#ffc400)}
+.k-belum .kpi-bar-fill{background:linear-gradient(90deg,#00b8d4,#00e5ff)}
 .k-luas .kpi-bar-fill{background:linear-gradient(90deg,#6a1b9a,#ab47bc)}
 .kpi-pct{font-size:12px;font-weight:700;margin-top:6px}
-.k-sudah .kpi-pct{color:var(--teal)}
-.k-belum .kpi-pct{color:var(--gold)}
+.k-sudah .kpi-pct{color:#a67c00}
+.k-belum .kpi-pct{color:#00838f}
 .k-luas .kpi-pct{color:var(--purple)}
 .k-total .kpi-pct{color:var(--cobalt)}
 
@@ -191,10 +192,10 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 .td-num{font-weight:600;font-size:12px}
 .td-idx{color:var(--muted);font-size:11px}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
-.badge-sudah{background:#e0f5f1;color:#00695c;border:1px solid rgba(0,121,107,.2)}
-.badge-belum{background:#fff8e1;color:#b57900;border:1px solid rgba(230,168,23,.2)}
-.badge-persetujuan{background:#e8f0fb;color:#1565c0}
-.badge-konfirmasi{background:#f3e5f5;color:#6a1b9a}
+.badge-sudah{background:#fff8e1;color:#8a6500;border:1px solid rgba(255,196,0,.4)}
+.badge-belum{background:#e0fbff;color:#00838f;border:1px solid rgba(0,229,255,.4)}
+.badge-persetujuan{background:#ffe082;color:#5d4300}
+.badge-konfirmasi{background:#ffcdd2;color:#b71c1c}
 .badge-berusaha{background:#e8f0fb;color:#1a237e}
 .badge-nonberusaha{background:#f1f8e9;color:#33691e}
 .badge-gray{background:var(--bg);color:var(--muted)}
@@ -303,7 +304,7 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
   <div class="sidebar-footer">
     <strong>Kementerian Kelautan dan Perikanan RI</strong>
     Loka Penataan Ruang Laut Serang<br>
-    Data diperbarui: Mei 2026
+    Data diperbarui: 23 Nov 2026
   </div>
 </aside>
 
@@ -327,12 +328,12 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
       <div class="hero-inner">
         <div class="hero-text">
           <h1>Kesesuaian Kegiatan Pemanfaatan Ruang Laut</h1>
-          <p>Rekapitulasi data KKPRL yang diterbitkan oleh Kementerian Kelautan dan Perikanan Republik Indonesia — mencakup seluruh wilayah perairan nasional.</p>
+          <p>Rekapitulasi data KKPRL yang diterbitkan oleh Kementerian Kelautan dan Perikanan Republik Indonesia — mencakup wilayah perairan Provinsi Jawa Tengah, Jawa Timur, dan DI Yogyakarta.</p>
           <div class="hero-pills">
-            <span class="pill">🇮🇩 Nasional</span>
+            <span class="pill">🇮🇩 Jateng · Jatim · DIY</span>
             <span class="pill" id="pill-prov">🗺️ — Provinsi</span>
             <span class="pill accent" id="pill-sudah">✅ — Terbit</span>
-            <span class="pill" id="pill-belum">⏳ — Proses</span>
+            <span class="pill cyan" id="pill-belum">⏳ — Proses</span>
           </div>
         </div>
         <div class="hero-stats">
@@ -355,13 +356,13 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
       <div class="chart-card">
         <div class="chart-card-title">Status Penerbitan</div>
         <div class="chart-card-sub">Sudah Terbit vs Belum Terbit</div>
-        <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#00bfa5"></span>Sudah Terbit</div><div class="legend-item"><span class="legend-dot" style="background:#e6a817"></span>Belum Terbit</div></div>
+        <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#ffc400"></span>Sudah Terbit</div><div class="legend-item"><span class="legend-dot" style="background:#00e5ff"></span>Belum Terbit</div></div>
         <div class="canvas-wrap donut-wrap" style="height:210px"><canvas id="cDonut"></canvas><div class="donut-center"><div class="dc-num" id="dc-total">—</div><div class="dc-lbl">Total</div></div></div>
       </div>
       <div class="chart-card">
         <div class="chart-card-title">Jenis KKPRL</div>
         <div class="chart-card-sub">Konfirmasi vs Persetujuan</div>
-        <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#1e88e5"></span>Persetujuan</div><div class="legend-item"><span class="legend-dot" style="background:#6a1b9a"></span>Konfirmasi</div></div>
+        <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#ffc400"></span>Persetujuan</div><div class="legend-item"><span class="legend-dot" style="background:#e53935"></span>Konfirmasi</div></div>
         <div class="canvas-wrap donut-wrap" style="height:210px"><canvas id="cJenis"></canvas><div class="donut-center"><div class="dc-num" id="dc-jenis-pct" style="font-size:22px">—</div><div class="dc-lbl">Persetujuan</div></div></div>
       </div>
       <div class="chart-card">
@@ -374,22 +375,22 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
     <div class="sec-head"><div><div class="sec-title">Tren Penerbitan &amp; Distribusi Wilayah</div><div class="sec-sub">Perkembangan tahunan dan sebaran KKPRL per provinsi</div></div></div>
     <div class="chart-grid-2" style="margin-bottom:24px">
       <div class="chart-card"><div class="chart-card-title">Tren Penerbitan Per Tahun</div><div class="chart-card-sub">Jumlah KKPRL yang diterbitkan setiap tahun</div><div class="canvas-wrap" style="height:220px"><canvas id="cYear"></canvas></div></div>
-      <div class="chart-card"><div class="chart-card-title">Top 15 Provinsi — Jumlah KKPRL</div><div class="chart-card-sub"><span style="display:inline-flex;gap:12px"><span><span style="display:inline-block;width:10px;height:10px;background:#00bfa5;border-radius:2px;margin-right:4px"></span>Sudah</span><span><span style="display:inline-block;width:10px;height:10px;background:#e6a817;border-radius:2px;margin-right:4px"></span>Belum</span></span></div><div class="prov-scroll" id="provBars"></div></div>
+      <div class="chart-card"><div class="chart-card-title">Jumlah KKPRL per Provinsi</div><div class="chart-card-sub"><span style="display:inline-flex;gap:12px"><span><span style="display:inline-block;width:10px;height:10px;background:#ffc400;border-radius:2px;margin-right:4px"></span>Sudah</span><span><span style="display:inline-block;width:10px;height:10px;background:#00e5ff;border-radius:2px;margin-right:4px"></span>Belum</span></span></div><div class="prov-scroll" id="provBars"></div></div>
     </div>
   </section>
 
   <!-- ANALYTICS -->
   <section class="page" id="page-analytics">
-    <div class="sec-head" style="margin-bottom:20px"><div><div class="sec-title">Analitik KKPRL</div><div class="sec-sub">Analisis mendalam terhadap data perizinan ruang laut nasional</div></div></div>
+    <div class="sec-head" style="margin-bottom:20px"><div><div class="sec-title">Analitik KKPRL</div><div class="sec-sub">Analisis mendalam terhadap data perizinan ruang laut Jawa Tengah, Jawa Timur, dan DI Yogyakarta</div></div></div>
     <div class="analytics-stats" id="analytics-stats"></div>
     <div class="chart-card" style="margin-bottom:20px">
-      <div class="chart-card-title">Perbandingan Status KKPRL per Provinsi (Top 15)</div>
+      <div class="chart-card-title">Perbandingan Status KKPRL per Provinsi</div>
       <div class="chart-card-sub">Perbandingan jumlah KKPRL Sudah Terbit vs Belum Terbit tiap provinsi</div>
-      <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#00bfa5"></span>Sudah Terbit</div><div class="legend-item"><span class="legend-dot" style="background:#e6a817"></span>Belum Terbit</div></div>
+      <div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#ffc400"></span>Sudah Terbit</div><div class="legend-item"><span class="legend-dot" style="background:#00e5ff"></span>Belum Terbit</div></div>
       <div class="canvas-wrap" style="height:320px"><canvas id="cProvStacked"></canvas></div>
     </div>
     <div class="chart-grid-2">
-      <div class="chart-card"><div class="chart-card-title">Kumulatif Penerbitan KKPRL</div><div class="chart-card-sub">Akumulasi penerbitan dari 2019 hingga kini</div><div class="canvas-wrap" style="height:200px"><canvas id="cCumul"></canvas></div></div>
+      <div class="chart-card"><div class="chart-card-title">Kumulatif Penerbitan KKPRL</div><div class="chart-card-sub">Akumulasi penerbitan dari tahun ke tahun</div><div class="canvas-wrap" style="height:200px"><canvas id="cCumul"></canvas></div></div>
       <div class="chart-card"><div class="chart-card-title">Perbandingan Luas Perairan (ha)</div><div class="chart-card-sub">Total luas antara KKPRL Sudah vs Belum Terbit</div><div class="canvas-wrap" style="height:200px"><canvas id="cLuas"></canvas></div></div>
     </div>
     <div class="chart-grid-2">
@@ -404,16 +405,18 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
       <div class="map-sidebar">
         <div class="map-sidebar-header">Layer &amp; Filter</div>
         <div class="map-legend">
-          <div class="map-legend-row"><div class="map-legend-swatch" style="background:rgba(0,191,165,.7);border:2px solid #00796b"></div> <span>Sudah Terbit (<span id="map-count-sudah">—</span>)</span></div>
-          <div class="map-legend-row"><div class="map-legend-swatch" style="background:rgba(230,168,23,.7);border:2px solid #b57900"></div> <span>Belum Terbit (<span id="map-count-belum">—</span>)</span></div>
+          <div class="map-legend-row"><div class="map-legend-swatch" style="background:repeating-linear-gradient(45deg,#ffc400 0 2px,rgba(255,196,0,.2) 2px 5px);border:2px solid #ffc400"></div> <span>KKPRL Persetujuan (<span id="map-count-persetujuan">—</span>)</span></div>
+          <div class="map-legend-row"><div class="map-legend-swatch" style="background:repeating-linear-gradient(45deg,#e53935 0 2px,rgba(229,57,53,.2) 2px 5px);border:2px solid #e53935"></div> <span>KKPRL Konfirmasi (<span id="map-count-konfirmasi">—</span>)</span></div>
+          <div class="map-legend-row"><div class="map-legend-swatch" style="background:rgba(0,229,255,.5);border:2px solid #00b8d4"></div> <span>Hasil Identifikasi, belum ada KKPRL (<span id="map-count-belum">—</span>)</span></div>
         </div>
         <div class="map-filters">
           <div>
             <label>Tampilkan</label>
             <select id="map-status-filter" onchange="mapFilterChange()">
-              <option value="all">Semua Status</option>
-              <option value="sudah">Sudah Terbit</option>
-              <option value="belum">Belum Terbit</option>
+              <option value="all">Semua Layer</option>
+              <option value="persetujuan">KKPRL Persetujuan</option>
+              <option value="konfirmasi">KKPRL Konfirmasi</option>
+              <option value="belum">Hasil Identifikasi</option>
             </select>
           </div>
           <div>
@@ -546,9 +549,9 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
 <script>
 // Dynamic script loader with real progress updates
 (function() {
-  var files = ['data1.js', 'data2.js', 'data3.js'];
+  var files = ['data1.js', 'data3.js'];
   var loaded = 0;
-  var msgs = ['Memuat data sudah terbit (1/3)...', 'Memuat data sudah terbit (2/3)...', 'Memuat data belum terbit (3/3)...'];
+  var msgs = ['Memuat data KKPRL terbit...', 'Memuat data hasil identifikasi...'];
 
   function setLoading(pct, msg) {
     var bar = document.getElementById('loading-bar');
@@ -575,7 +578,7 @@ td{padding:11px 14px;font-size:12.5px;color:var(--text);vertical-align:middle}
     }
     setLoading(10 + (i * 25), msgs[i]);
     var s = document.createElement('script');
-    s.src = files[i];
+    s.src = files[i] + '?v=20261123'; // cache-buster: bump when data changes
     s.onload = function() {
       loaded++;
       setLoading(10 + (loaded * 25), loaded < files.length ? msgs[loaded] : 'Memproses...');
@@ -604,8 +607,21 @@ var agg = {};
 var _chartsBuilt = {};
 var _mapInitialized = false;
 var _leafletMap = null;
-var _mapLayers = { sudah: null, belum: null };
+var _mapLayers = { persetujuan: null, konfirmasi: null, belum: null };
 var _mapFiltered = [];
+
+/* Wilayah yang ditampilkan: hanya Jawa Tengah, Jawa Timur, DI Yogyakarta.
+   PROV_ALIAS merapikan salah ketik / entri lintas-provinsi dari data sumber. */
+var PROV_ALLOWED   = { 'JAWA TENGAH':1, 'JAWA TIMUR':1, 'DI YOGYAKARTA':1 };
+var PROV_ALIAS     = { 'JAWA TEGAH':'JAWA TENGAH', 'JAWA TIMUR, BALI':'JAWA TIMUR' };
+var JENIS_ALIAS    = { 'PERSETUJUAM':'PERSETUJUAN' };
+var KATEGORI_ALIAS = { 'BESRUSAHA':'BERUSAHA', 'NON BERUSAHA':'NONBERUSAHA' };
+function _clean(v, alias) {
+  if (v === null || v === undefined) return null;
+  var s = String(v).replace(/\s+/g, ' ').trim().toUpperCase();
+  if (!s) return null;
+  return alias[s] || s;
+}
 
 function initData() {
   var sudahFeatures = (typeof sudahTerbit_1 !== 'undefined' ? sudahTerbit_1 : [])
@@ -624,20 +640,28 @@ function initData() {
       status: status,
       no_kkprl:  p.NO_KKPRL  || null,
       nama_subj: p.NAMA_SUBJ || null,
-      jenis:     p.JENIS     || null,
-      kategori:  p.KATEGORI  || null,
+      jenis:     _clean(p.JENIS, JENIS_ALIAS),
+      kategori:  _clean(p.KATEGORI, KATEGORI_ALIAS),
       kegiatan:  p.KEGIATAN  || null,
-      provinsi:  p.PROVINSI  || null,
+      provinsi:  _clean(p.PROVINSI, PROV_ALIAS),
       luas_ha:   parseFloat(p.LUAS_HA) || 0,
-      terbit:    p.TERBIT ? String(p.TERBIT).slice(0, 10) : (p.THN_IDEN || null),
+      terbit:    p.TERBIT ? String(p.TERBIT).slice(0, 10) : null,
+      thn_iden:  p.THN_IDEN || null,
       _raw: p,
       _geom: feat.geometry
     };
     return rec;
   }
 
-  sudahFeatures.forEach(function(f) { allRecords.push(norm(f, 'SUDAH_TERBIT')); });
-  belumFeatures.forEach(function(f) { allRecords.push(norm(f, 'BELUM_TERBIT')); });
+  var _skipped = 0;
+  function _add(f, status) {
+    var rec = norm(f, status);
+    if (!PROV_ALLOWED[rec.provinsi]) { _skipped++; return; }
+    allRecords.push(rec);
+  }
+  sudahFeatures.forEach(function(f) { _add(f, 'SUDAH_TERBIT'); });
+  belumFeatures.forEach(function(f) { _add(f, 'BELUM_TERBIT'); });
+  if (_skipped) console.warn(_skipped + ' record di luar Jawa Tengah/Jawa Timur/DIY tidak ditampilkan');
 
   // Build aggregates
   var nSudah = allRecords.filter(function(r) { return r.status === 'SUDAH_TERBIT'; }).length;
@@ -679,14 +703,14 @@ function initData() {
   // Jenis counts (sudah only, has JENIS)
   var jenisCounts = {};
   allRecords.forEach(function(r) {
-    if (!r.jenis) return;
+    if (r.status !== 'SUDAH_TERBIT' || !r.jenis) return;
     jenisCounts[r.jenis] = (jenisCounts[r.jenis] || 0) + 1;
   });
 
   // Kategori counts
   var katCounts = {};
   allRecords.forEach(function(r) {
-    if (!r.kategori) return;
+    if (r.status !== 'SUDAH_TERBIT' || !r.kategori) return;
     katCounts[r.kategori] = (katCounts[r.kategori] || 0) + 1;
   });
 
@@ -782,12 +806,12 @@ function buildOverviewCharts() {
 
   new Chart(document.getElementById('cDonut'), {
     type:'doughnut',
-    data:{ labels:['Sudah Terbit','Belum Terbit'], datasets:[{ data:[a.nSudah,a.nBelum], backgroundColor:['#00bfa5','#e6a817'], borderWidth:3, borderColor:'#fff', hoverOffset:8 }] },
+    data:{ labels:['Sudah Terbit','Belum Terbit'], datasets:[{ data:[a.nSudah,a.nBelum], backgroundColor:['#ffc400','#00e5ff'], borderWidth:3, borderColor:'#fff', hoverOffset:8 }] },
     options:{ responsive:true, maintainAspectRatio:false, cutout:'72%', plugins:{ legend:{display:false}, tooltip:{callbacks:{label:function(c){return c.label+': '+c.raw.toLocaleString('id-ID')+' ('+((c.raw/a.nTotal)*100).toFixed(1)+'%)';}}} } }
   });
   new Chart(document.getElementById('cJenis'), {
     type:'doughnut',
-    data:{ labels:['Persetujuan','Konfirmasi'], datasets:[{ data:[jPers,jKonf], backgroundColor:['#1e88e5','#6a1b9a'], borderWidth:3, borderColor:'#fff', hoverOffset:6 }] },
+    data:{ labels:['Persetujuan','Konfirmasi'], datasets:[{ data:[jPers,jKonf], backgroundColor:['#ffc400','#e53935'], borderWidth:3, borderColor:'#fff', hoverOffset:6 }] },
     options:{ responsive:true, maintainAspectRatio:false, cutout:'68%', plugins:{ legend:{display:false} } }
   });
   new Chart(document.getElementById('cKat'), {
@@ -814,7 +838,7 @@ function buildProvBars() {
     var pct = (p.total / max * 100).toFixed(1);
     var sPct = p.total > 0 ? (p.sudah / p.total * 100).toFixed(0) : 0;
     var nm = p.name.replace('KEPULAUAN ','KEP. ').replace('NUSA TENGGARA ','NT ');
-    return '<div class="prov-row"><div class="prov-name" title="'+p.name+'">'+nm+'</div><div class="prov-bar-bg"><div class="prov-bar-fill" style="width:'+pct+'%;background:linear-gradient(90deg,#00bfa5 '+sPct+'%,#e6a817 '+sPct+'%)"></div></div><div class="prov-count">'+p.total+'</div></div>';
+    return '<div class="prov-row"><div class="prov-name" title="'+p.name+'">'+nm+'</div><div class="prov-bar-bg"><div class="prov-bar-fill" style="width:'+pct+'%;background:linear-gradient(90deg,#ffc400 '+sPct+'%,#00e5ff '+sPct+'%)"></div></div><div class="prov-count">'+p.total+'</div></div>';
   }).join('');
 }
 
@@ -840,8 +864,8 @@ function buildAnalyticsCharts() {
   new Chart(document.getElementById('cProvStacked'), {
     type:'bar',
     data:{ labels:pLabels, datasets:[
-      { label:'Sudah Terbit', data:top15.map(function(p){return p.sudah;}), backgroundColor:'#00bfa5', stack:'s', borderRadius:3 },
-      { label:'Belum Terbit', data:top15.map(function(p){return p.belum;}), backgroundColor:'#e6a817', stack:'s', borderRadius:3 }
+      { label:'Sudah Terbit', data:top15.map(function(p){return p.sudah;}), backgroundColor:'#ffc400', stack:'s', borderRadius:3 },
+      { label:'Belum Terbit', data:top15.map(function(p){return p.belum;}), backgroundColor:'#00e5ff', stack:'s', borderRadius:3 }
     ]},
     options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{stacked:true,ticks:{font:{size:10},maxRotation:35}}, y:{stacked:true} } }
   });
@@ -852,13 +876,13 @@ function buildAnalyticsCharts() {
   });
   new Chart(document.getElementById('cLuas'), {
     type:'bar',
-    data:{ labels:['Sudah Terbit','Belum Terbit'], datasets:[{ data:[Math.round(a.luasSudah),Math.round(a.luasBelum)], backgroundColor:['#00bfa5','#e6a817'], borderRadius:8 }] },
+    data:{ labels:['Sudah Terbit','Belum Terbit'], datasets:[{ data:[Math.round(a.luasSudah),Math.round(a.luasBelum)], backgroundColor:['#ffc400','#00e5ff'], borderRadius:8 }] },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{ticks:{callback:function(v){ return v>=1000?(v/1000).toFixed(0)+'k':v; }}} } }
   });
   var jPers = a.jenisCounts['PERSETUJUAN']||0, jKonf=a.jenisCounts['KONFIRMASI']||0;
   new Chart(document.getElementById('cJenisBar'), {
     type:'bar',
-    data:{ labels:['Persetujuan','Konfirmasi'], datasets:[{ data:[jPers,jKonf], backgroundColor:['#1e88e5','#6a1b9a'], borderRadius:8 }] },
+    data:{ labels:['Persetujuan','Konfirmasi'], datasets:[{ data:[jPers,jKonf], backgroundColor:['#ffc400','#e53935'], borderRadius:8 }] },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}} } }
   });
   var katEntries = Object.entries(a.luasPerKat);
@@ -967,8 +991,34 @@ function goLastPage(){tCurrent=Math.ceil(tFiltered.length/tPageSize)||1;renderTa
 /* ═════════════ MAP ═════════════ */
 var _mapAllFeatures = []; // { rec, feat, marker }
 
+/* Kelas tampilan peta: persetujuan (kuning, arsir) · konfirmasi (merah, arsir) · belum (cyan, hasil identifikasi) */
+function _classOf(rec) {
+  if (rec.status !== 'SUDAH_TERBIT') return 'belum';
+  return rec.jenis === 'KONFIRMASI' ? 'konfirmasi' : 'persetujuan';
+}
+var _MAP_CLR = {
+  persetujuan: { main:'#ffc400', text:'#ffe082', bg:'rgba(255,196,0,.25)', label:'KKPRL Persetujuan' },
+  konfirmasi:  { main:'#e53935', text:'#ff8a80', bg:'rgba(229,57,53,.30)', label:'KKPRL Konfirmasi' },
+  belum:       { main:'#00e5ff', text:'#84ffff', bg:'rgba(0,229,255,.20)', label:'Hasil Identifikasi · belum ada KKPRL' }
+};
+
+/* Pola arsiran (SVG <pattern>) untuk Leaflet SVG renderer — hidden SVG di body */
+function _ensureHatchDefs() {
+  if (document.getElementById('hatch-defs')) return;
+  function pat(id, c) {
+    return '<pattern id="'+id+'" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">'+
+           '<rect width="7" height="7" fill="'+c+'" fill-opacity="0.18"/>'+
+           '<line x1="3.5" y1="0" x2="3.5" y2="7" stroke="'+c+'" stroke-width="2.6"/></pattern>';
+  }
+  var wrap = document.createElement('div');
+  wrap.innerHTML = '<svg id="hatch-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>'+
+    pat('hatch-persetujuan', '#ffc400') + pat('hatch-konfirmasi', '#e53935') + '</defs></svg>';
+  document.body.appendChild(wrap.firstChild);
+}
+
 function initMap() {
-  _leafletMap = L.map('leaflet-map').setView([-2.5, 118], 5);
+  _ensureHatchDefs();
+  _leafletMap = L.map('leaflet-map').setView([-7.3, 111.8], 7);
   L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
     subdomains:['0','1','2','3'], attribution:'© Google', maxZoom:21
   }).addTo(_leafletMap);
@@ -979,44 +1029,52 @@ function initMap() {
   allRecords.forEach(function(r){ if(r.provinsi) provs[r.provinsi]=1; });
   Object.keys(provs).sort().forEach(function(p){ var o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o); });
 
-  document.getElementById('map-count-sudah').textContent = agg.nSudah.toLocaleString('id-ID');
-  document.getElementById('map-count-belum').textContent = agg.nBelum.toLocaleString('id-ID');
+  var cnt = { persetujuan:0, konfirmasi:0, belum:0 };
+  allRecords.forEach(function(r){ cnt[_classOf(r)]++; });
+  ['persetujuan','konfirmasi','belum'].forEach(function(k){
+    document.getElementById('map-count-'+k).textContent = cnt[k].toLocaleString('id-ID');
+  });
 
-  // Build all Leaflet layers
-  _mapLayers.sudah = L.layerGroup().addTo(_leafletMap);
-  _mapLayers.belum = L.layerGroup().addTo(_leafletMap);
+  // Layer groups (belum digambar paling bawah supaya arsiran KKPRL terbit tetap terlihat di atasnya)
+  _mapLayers.belum       = L.layerGroup().addTo(_leafletMap);
+  _mapLayers.konfirmasi  = L.layerGroup().addTo(_leafletMap);
+  _mapLayers.persetujuan = L.layerGroup().addTo(_leafletMap);
 
-  allRecords.forEach(function(r, idx) {
+  var order = allRecords.map(function(_, i){ return i; }).sort(function(a, b){
+    return (allRecords[a].status === 'SUDAH_TERBIT') - (allRecords[b].status === 'SUDAH_TERBIT');
+  });
+  order.forEach(function(idx) {
+    var r = allRecords[idx];
     if (!r._geom) return;
-    var isSudah = r.status === 'SUDAH_TERBIT';
-    var fillColor = isSudah ? '#00bfa5' : '#e6a817';
-    var strokeColor = isSudah ? '#00796b' : '#b57900';
+    var cls = _classOf(r), clr = _MAP_CLR[cls];
     var layer = L.geoJSON({ type:'Feature', geometry:r._geom, properties:{} }, {
-      style: { color:strokeColor, weight:1.5, fillColor:fillColor, fillOpacity:0.45, opacity:0.8 },
+      style: _getDefaultStyle(r),
       onEachFeature: function(f, l) {
         l.on('click', function() { selectMapFeature(idx); });
         var name = r.nama_subj || r.kegiatan || ('Feature #'+(idx+1));
-        l.bindPopup('<div style="font-size:12px;max-width:240px"><strong>'+(name)+'</strong><br>'+(r.provinsi||'')+'<br><span style="color:'+(isSudah?'#00796b':'#b57900')+';font-weight:600">'+(isSudah?'✅ Sudah Terbit':'⏳ Belum Terbit')+'</span>'+(r.luas_ha?'<br>Luas: '+r.luas_ha.toFixed(3)+' ha':'')+'</div>', {maxWidth:260});
+        l.bindPopup('<div style="font-size:12px;max-width:240px"><strong>'+(name)+'</strong><br>'+(r.provinsi||'')+'<br><span style="font-weight:700;color:'+(cls==='persetujuan'?'#a67c00':cls==='konfirmasi'?'#c62828':'#00838f')+'">'+clr.label+'</span>'+(r.luas_ha?'<br>Luas: '+r.luas_ha.toFixed(3)+' ha':'')+'</div>', {maxWidth:260});
       }
     });
-    _mapAllFeatures.push({ rec:r, idx:idx, layer:layer });
-    layer.addTo(isSudah ? _mapLayers.sudah : _mapLayers.belum);
+    _mapAllFeatures.push({ rec:r, idx:idx, layer:layer, cls:cls });
+    layer.addTo(_mapLayers[cls]);
   });
+  // daftar di panel kiri mengikuti urutan data (terbit dulu, lalu identifikasi)
+  _mapAllFeatures.sort(function(a, b){ return a.idx - b.idx; });
 
   _mapFiltered = _mapAllFeatures.slice();
   renderMapList();
+  mapFitAll();
 }
 
 function mapFilterChange() {
-  var status = document.getElementById('map-status-filter').value;
-  var prov   = document.getElementById('map-prov-filter').value;
-  var q      = (document.getElementById('map-search').value||'').toLowerCase();
+  var layerSel = document.getElementById('map-status-filter').value;   // all | persetujuan | konfirmasi | belum
+  var prov     = document.getElementById('map-prov-filter').value;
+  var q        = (document.getElementById('map-search').value||'').toLowerCase();
 
   _mapListPage = 1;
   _mapFiltered = _mapAllFeatures.filter(function(item) {
     var r = item.rec;
-    if (status==='sudah' && r.status!=='SUDAH_TERBIT') return false;
-    if (status==='belum' && r.status!=='BELUM_TERBIT') return false;
+    if (layerSel !== 'all' && item.cls !== layerSel) return false;
     if (prov && r.provinsi!==prov) return false;
     if (q) {
       var hay = ((r.nama_subj||'')+' '+(r.kegiatan||'')+' '+(r.provinsi||'')).toLowerCase();
@@ -1025,10 +1083,17 @@ function mapFilterChange() {
     return true;
   });
 
-  // toggle layer visibility
-  if (status==='sudah') { _leafletMap.addLayer(_mapLayers.sudah); _leafletMap.removeLayer(_mapLayers.belum); }
-  else if (status==='belum') { _leafletMap.removeLayer(_mapLayers.sudah); _leafletMap.addLayer(_mapLayers.belum); }
-  else { _leafletMap.addLayer(_mapLayers.sudah); _leafletMap.addLayer(_mapLayers.belum); }
+  // tampilkan di peta hanya yang lolos filter
+  var keep = {};
+  _mapFiltered.forEach(function(i){ keep[i.idx] = 1; });
+  _mapAllFeatures.forEach(function(item) {
+    var grp = _mapLayers[item.cls];
+    if (keep[item.idx]) {
+      if (!grp.hasLayer(item.layer)) { grp.addLayer(item.layer); if (item.cls === 'belum') item.layer.bringToBack(); }
+    } else if (grp.hasLayer(item.layer)) {
+      grp.removeLayer(item.layer);
+    }
+  });
 
   renderMapList();
 }
@@ -1038,15 +1103,17 @@ var _mapListPage = 1;
 var _mapListPageSize = 50;
 
 function _getDefaultStyle(rec) {
-  var isSudah = rec.status === 'SUDAH_TERBIT';
-  return { color: isSudah ? '#00796b' : '#b57900', weight: 1.5, fillColor: isSudah ? '#00bfa5' : '#e6a817', fillOpacity: 0.45, opacity: 0.8 };
+  var cls = _classOf(rec);
+  if (cls === 'persetujuan') return { color:'#ffd600', weight:1.5, fillColor:'url(#hatch-persetujuan)', fillOpacity:1, opacity:0.95 };
+  if (cls === 'konfirmasi')  return { color:'#ff3d3d', weight:1.5, fillColor:'url(#hatch-konfirmasi)',  fillOpacity:1, opacity:0.95 };
+  return { color:'#00e5ff', weight:2.5, fillColor:'#00e5ff', fillOpacity:0.45, opacity:1 };   // hasil identifikasi
 }
 
 function _applyHighlight(idx, highlight) {
-  var item = _mapAllFeatures[idx];
+  var item = _mapAllFeatures.filter(function(i){ return i.idx === idx; })[0];
   if (!item) return;
   if (highlight) {
-    item.layer.setStyle({ color: '#ff3d00', weight: 3.5, fillColor: '#ff6d00', fillOpacity: 0.55, opacity: 1 });
+    item.layer.setStyle({ color:'#ffffff', weight:4.5, opacity:1 });   // garis putih tebal, warna kelas tetap
     item.layer.bringToFront();
   } else {
     item.layer.setStyle(_getDefaultStyle(item.rec));
@@ -1059,7 +1126,7 @@ function selectMapFeature(idx) {
     _applyHighlight(_selectedMapIdx, false);
   }
   _selectedMapIdx = idx;
-  var item = _mapAllFeatures[idx];
+  var item = _mapAllFeatures.filter(function(i){ return i.idx === idx; })[0];
   if (!item) return;
   // highlight new
   _applyHighlight(idx, true);
@@ -1090,9 +1157,10 @@ function renderMapDetail(r) {
 
   var name = r.nama_subj || r.kegiatan || '(tanpa nama)';
   var isSudah = r.status === 'SUDAH_TERBIT';
+  var clr = _MAP_CLR[_classOf(r)];
   document.getElementById('mdp-name').textContent = name;
   document.getElementById('mdp-meta').innerHTML =
-    '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px;background:'+(isSudah?'rgba(0,191,165,.25)':'rgba(230,168,23,.25)')+';color:'+(isSudah?'#80ffee':'#ffd54f')+'">'+(isSudah?'✅ Sudah Terbit':'⏳ Belum Terbit')+'</span>';
+    '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px;background:'+clr.bg+';color:'+clr.text+'">'+(isSudah?'✅ Sudah Terbit · ':'🔍 ')+clr.label.replace('KKPRL ','')+'</span>';
 
   var fields = [
     ['Provinsi',    r.provinsi],
@@ -1102,6 +1170,7 @@ function renderMapDetail(r) {
     ['No. KKPRL',   r.no_kkprl],
     ['Luas',        r.luas_ha ? r.luas_ha.toFixed(3) + ' ha' : null],
     ['Tgl. Terbit', r.terbit],
+    ['Thn. Identifikasi', isSudah ? null : r.thn_iden],
   ];
   document.getElementById('mdp-rows').innerHTML = fields
     .filter(function(f){ return f[1]; })
@@ -1150,12 +1219,11 @@ function renderMapList() {
 
   var rows = show.map(function(item, i) {
     var r = item.rec;
-    var isSudah = r.status === 'SUDAH_TERBIT';
     var name = r.nama_subj || r.kegiatan;
     var isActive = item.idx === _selectedMapIdx;
     return '<div class="map-feat-item'+(isActive?' active':'')+'" data-idx="'+item.idx+'" onclick="selectMapFeature('+item.idx+')">'+
       '<span class="map-feat-num">'+(start+i+1)+'</span>'+
-      '<div class="map-feat-dot" style="background:'+(isSudah?'#00bfa5':'#e6a817')+'"></div>'+
+      '<div class="map-feat-dot" style="background:'+_MAP_CLR[item.cls].main+'"></div>'+
       '<div class="map-feat-name'+(name?'':' unnamed')+'" title="'+(name||'')+'">'+( name||'(tanpa nama)')+'</div>'+
       '<div class="map-feat-prov">'+(r.provinsi ? r.provinsi.split(' ').slice(0,2).join(' ') : '')+'</div>'+
       '</div>';
@@ -1182,7 +1250,6 @@ function mapListPage(dir) {
 function mapFitAll() {
   if (!_leafletMap) return;
   try {
-    var allLayers = L.layerGroup([_mapLayers.sudah, _mapLayers.belum]);
     var bounds = L.geoJSON({ type:'FeatureCollection', features: _mapAllFeatures.map(function(i){ return {type:'Feature',geometry:i.rec._geom,properties:{}}; }) }).getBounds();
     if (bounds.isValid()) _leafletMap.fitBounds(bounds, {padding:[30,30]});
   } catch(e) { _leafletMap.setView([-2.5,118],5); }
